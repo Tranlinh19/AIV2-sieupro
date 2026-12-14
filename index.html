@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY WORK">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>MY WORK – Nhật ký công việc</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--accent:#172b4d;--blue:#2563eb;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#101827;color:white;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;position:sticky;top:0;z-index:2}
+.brand{font-size:23px;font-weight:800;letter-spacing:1.2px}.sub{font-size:11px;color:#b8c3d5;letter-spacing:1.3px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:16px 14px 100px}.tabs{display:flex;gap:8px;margin:2px 0 16px}.tab{flex:1;border:1px solid var(--line);background:white;padding:12px;border-radius:12px;font-weight:700;color:var(--muted)}.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #15223808}
+h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#39445a}
+input,select,textarea{width:100%;border:1px solid #d7deea;border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink);outline:none}
+textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:750;font-size:15px;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#e9eef7;color:#1e3153}.green{background:var(--green);color:white}.danger{background:#fff0f0;color:#b42318}.btn:disabled{opacity:.45}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.actions .btn{flex:1}
+.photoPick{display:block;border:1.5px dashed #aebbd0;border-radius:12px;padding:16px;text-align:center;color:#34445f;background:#f9fbff;font-weight:700}
+#photos{display:none}.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.thumb{position:relative}.thumb img{width:100%;height:105px;object-fit:cover;border-radius:9px}.thumb button{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#111c;color:white;width:25px;height:25px}
+.muted{color:var(--muted);font-size:13px}.report{white-space:pre-wrap;line-height:1.5;background:#f6f8fb;padding:13px;border-radius:11px;font-size:14px}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.itemTitle{font-weight:750}.pill{font-size:11px;background:#eaf0fa;color:#334969;padding:4px 8px;border-radius:99px;display:inline-block;margin-top:6px}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}.hidden{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="brand">MY WORK</div><div class="sub">NHẬT KÝ CÔNG VIỆC · BÁO CÁO HẰNG NGÀY</div></header>
+<main>
+<div class="tabs"><button class="tab active" id="tabNew">＋ Ghi công việc</button><button class="tab" id="tabHistory">▤ Lịch sử</button></div>
+
+<section id="newView">
+<div class="card">
+<h2>Tạo báo cáo công việc</h2>
+<div class="grid">
+<div><label for="date">Ngày thực hiện</label><input id="date" type="date"></div>
+<div><label for="status">Tình trạng</label><select id="status"><option>Hoàn thành</option><option>Đang thực hiện</option><option>Chưa hoàn thành</option></select></div>
+</div>
+<label for="category">Nhóm công việc</label>
+<select id="category"><option>Cơ khí</option><option>Bảo trì kho đông</option><option>Điện – nước</option><option>Sửa chữa thiết bị</option><option>Công việc phát sinh</option></select>
+<label for="title">Tên công việc</label><input id="title" placeholder="Ví dụ: Bảo trì máy nén kho đông">
+<label for="place">Địa điểm</label><input id="place" placeholder="Ví dụ: Kho đông số 1">
+<label for="details">Nội dung thực hiện</label><textarea id="details" placeholder="Mô tả ngắn gọn các bước đã thực hiện..."></textarea>
+<label for="result">Kết quả công việc</label><textarea id="result" placeholder="Kết quả sau khi thực hiện..."></textarea>
+<label>Ảnh minh chứng</label>
+<label class="photoPick" for="photos">＋ Chọn ảnh từ thư viện iPhone</label><input id="photos" type="file" accept="image/*" multiple>
+<div class="muted" id="photoHint">Có thể chọn nhiều ảnh cho một báo cáo.</div><div class="thumbs" id="thumbs"></div>
+<div class="actions"><button class="btn primary" id="saveBtn">Lưu báo cáo</button><button class="btn secondary" id="previewBtn">Xem trước</button></div>
+</div>
+<div class="card hidden" id="previewCard"><h2>Xem trước nội dung gửi MISA</h2><div class="report" id="previewText"></div><div class="actions"><button class="btn green" id="copyBtn">Sao chép nội dung</button></div><p class="muted">Sau khi sao chép, mở MISA AMIS Công việc, dán nội dung và tải các ảnh minh chứng lên báo cáo.</p></div>
+</section>
+
+<section id="historyView" class="hidden">
+<div class="card"><h2>Lịch sử báo cáo</h2><div class="muted" id="count">Đang tải...</div><div id="historyList"></div></div>
+</section>
+</main>
+<footer>Dữ liệu được lưu trên trình duyệt của thiết bị này · MY WORK V03 · BẢN THỬ NGHIỆM
+<script>
+const DB='mywork_v02_db', STORE='reports'; // Giữ tên cơ sở dữ liệu để tương thích dữ liệu V02 trên cùng địa chỉ ứng dụng
+let db, selectedPhotos=[];
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+$('date').value=today();
+
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allReports(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>reject(r.error);});}
+function saveRecord(record){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(record);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function deleteRecord(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+$('photos').addEventListener('change',async e=>{
+ const files=[...e.target.files]; selectedPhotos=[];
+ for(const f of files){if(!f.type.startsWith('image/'))continue;const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});selectedPhotos.push({name:f.name,data});}
+ renderThumbs();
+});
+function renderThumbs(){$('thumbs').innerHTML='';selectedPhotos.forEach((p,i)=>{const d=document.createElement('div');d.className='thumb';const im=document.createElement('img');im.src=p.data;const b=document.createElement('button');b.textContent='×';b.onclick=()=>{selectedPhotos.splice(i,1);renderThumbs()};d.append(im,b);$('thumbs').append(d)});$('photoHint').textContent=selectedPhotos.length?`${selectedPhotos.length} ảnh đã chọn.`:'Có thể chọn nhiều ảnh cho một báo cáo.';}
+function formData(){return {date:$('date').value,category:$('category').value,title:$('title').value.trim(),place:$('place').value.trim(),details:$('details').value.trim(),result:$('result').value.trim(),status:$('status').value,photos:selectedPhotos};}
+function reportText(r){return `BÁO CÁO CÔNG VIỆC\nNgày: ${r.date}\nNhóm công việc: ${r.category}\nTên công việc: ${r.title}\nĐịa điểm: ${r.place||'Không ghi'}\n\nNỘI DUNG THỰC HIỆN:\n${r.details}\n\nKẾT QUẢ:\n${r.result||'Chưa cập nhật'}\n\nTình trạng: ${r.status}`;}
+$('previewBtn').onclick=()=>{const r=formData();if(!r.title||!r.details){alert('Vui lòng nhập tên công việc và nội dung thực hiện.');return;}$('previewText').textContent=reportText(r);$('previewCard').classList.remove('hidden');$('previewCard').scrollIntoView({behavior:'smooth'});};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('previewText').textContent);alert('Đã sao chép nội dung báo cáo.');}catch(e){alert('Không sao chép tự động được. Bạn hãy nhấn giữ nội dung để sao chép.');}};
+$('saveBtn').onclick=async()=>{const r=formData();if(!r.title||!r.details){alert('Vui lòng nhập tên công việc và nội dung thực hiện.');return;}const record={...r,id:crypto.randomUUID(),created:Date.now(),misaStatus:'Chưa gửi'};try{await saveRecord(record);alert('Đã lưu báo cáo và ảnh trên thiết bị này.');clearForm();await renderHistory();}catch(e){alert('Không lưu được. Có thể bộ nhớ thiết bị đã đầy.');}};
+function clearForm(){$('title').value='';$('place').value='';$('details').value='';$('result').value='';$('photos').value='';selectedPhotos=[];renderThumbs();$('previewCard').classList.add('hidden');}
+async function renderHistory(){const rows=await allReports();$('count').textContent=`${rows.length} báo cáo đã lưu`;const root=$('historyList');root.innerHTML='';if(!rows.length){root.innerHTML='<div class="empty">Chưa có báo cáo nào.<br>Tạo công việc đầu tiên để bắt đầu.</div>';return;}rows.forEach(r=>{const d=document.createElement('div');d.className='item';const t=document.createElement('div');t.className='itemTitle';t.textContent=r.title;const meta=document.createElement('div');meta.className='muted';meta.textContent=`${r.date} · ${r.category} · ${r.photos.length} ảnh`;const pill=document.createElement('span');pill.className='pill';pill.textContent=r.status;const actions=document.createElement('div');actions.className='actions';const cp=document.createElement('button');cp.className='btn secondary';cp.textContent='Sao chép';cp.onclick=async()=>{try{await navigator.clipboard.writeText(reportText(r));alert('Đã sao chép báo cáo.');}catch(e){alert(reportText(r));}};const view=document.createElement('button');view.className='btn secondary';view.textContent='Xem';view.onclick=()=>showRecord(r);const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm('Xóa báo cáo này khỏi thiết bị?')){await deleteRecord(r.id);renderHistory();}};actions.append(cp,view,del);d.append(t,meta,pill,actions);root.append(d);});}
+function showRecord(r){$('tabNew').click();$('date').value=r.date;$('category').value=r.category;$('title').value=r.title;$('place').value=r.place;$('details').value=r.details;$('result').value=r.result;$('status').value=r.status;selectedPhotos=r.photos||[];renderThumbs();$('previewText').textContent=reportText(r);$('previewCard').classList.remove('hidden');$('previewCard').scrollIntoView({behavior:'smooth'});}
+$('tabNew').onclick=()=>{$('newView').classList.remove('hidden');$('historyView').classList.add('hidden');$('tabNew').classList.add('active');$('tabHistory').classList.remove('active');};
+$('tabHistory').onclick=()=>{$('newView').classList.add('hidden');$('historyView').classList.remove('hidden');$('tabHistory').classList.add('active');$('tabNew').classList.remove('active');renderHistory();};
+openDB().then(renderHistory).catch(()=>alert('Trình duyệt không hỗ trợ lưu trữ cần thiết.'));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
