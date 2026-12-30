@@ -1,16 +1,9 @@
 {
-  "id": "./",
-  "name": "MY WORK – Nhật ký công việc",
-  "short_name": "MY WORK",
+  "name": "KTBT 4.6pro - Technical Management",
+  "short_name": "KTBT 4.6pro",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f3f5f8",
-  "theme_color": "#101827",
-  "description": "Ghi nhận công việc, lưu ảnh minh chứng và sao chép báo cáo gửi MISA.",
-  "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
-  ]
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "vi"
 }

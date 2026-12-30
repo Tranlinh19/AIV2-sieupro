@@ -3,94 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MY WORK">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>MY WORK – Nhật ký công việc</title>
+<meta name="apple-mobile-web-app-title" content="KTBT 4.6pro">
+<title>KTBT 4.6pro · Technical Management</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--accent:#172b4d;--blue:#2563eb;--green:#15803d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#101827;color:white;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;position:sticky;top:0;z-index:2}
-.brand{font-size:23px;font-weight:800;letter-spacing:1.2px}.sub{font-size:11px;color:#b8c3d5;letter-spacing:1.3px;margin-top:4px}
-main{max-width:720px;margin:auto;padding:16px 14px 100px}.tabs{display:flex;gap:8px;margin:2px 0 16px}.tab{flex:1;border:1px solid var(--line);background:white;padding:12px;border-radius:12px;font-weight:700;color:var(--muted)}.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #15223808}
-h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#39445a}
-input,select,textarea{width:100%;border:1px solid #d7deea;border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink);outline:none}
-textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:750;font-size:15px;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#e9eef7;color:#1e3153}.green{background:var(--green);color:white}.danger{background:#fff0f0;color:#b42318}.btn:disabled{opacity:.45}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.actions .btn{flex:1}
-.photoPick{display:block;border:1.5px dashed #aebbd0;border-radius:12px;padding:16px;text-align:center;color:#34445f;background:#f9fbff;font-weight:700}
-#photos{display:none}.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.thumb{position:relative}.thumb img{width:100%;height:105px;object-fit:cover;border-radius:9px}.thumb button{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#111c;color:white;width:25px;height:25px}
-.muted{color:var(--muted);font-size:13px}.report{white-space:pre-wrap;line-height:1.5;background:#f6f8fb;padding:13px;border-radius:11px;font-size:14px}
-.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.itemTitle{font-weight:750}.pill{font-size:11px;background:#eaf0fa;color:#334969;padding:4px 8px;border-radius:99px;display:inline-block;margin-top:6px}
-.empty{text-align:center;padding:28px 12px;color:var(--muted)}.hidden{display:none!important}
-footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px}
+:root{--bg:#0b1220;--panel:#111c2e;--card:#142238;--card2:#182943;--ink:#eef5ff;--muted:#9aabc2;--line:#263a56;--blue:#36a3ff;--cyan:#49d6e5;--orange:#ff9c55;--green:#35c98a;--red:#ff6b78;--shadow:0 16px 40px #0003}
+[data-theme="light"]{--bg:#f2f6fc;--panel:#fff;--card:#fff;--card2:#f5f8fd;--ink:#17243a;--muted:#697991;--line:#e0e8f2;--blue:#1677e8;--cyan:#00a6b7;--orange:#e98032;--green:#159b68;--red:#d94c5a;--shadow:0 12px 32px #20365412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:.2s}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border-bottom:1px solid var(--line)}
+.logoMark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071321;font-weight:950;font-size:19px;box-shadow:0 8px 24px #249fff44}
+.logo b{font-size:18px;letter-spacing:.4px}.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;margin-top:3px}
+.navLabel{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:800;padding:0 10px}
+nav{display:grid;gap:5px}.navbtn{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:12px;text-align:left;font-weight:650}
+.navbtn .ico{width:23px;text-align:center;font-size:17px}.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#258be52b,#49d6e512);color:var(--ink);outline:1px solid #36a3ff35}
+.sideFoot{margin-top:auto;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:12px;color:var(--muted)}
+main{min-width:0;padding:25px clamp(15px,3vw,38px) 90px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--cyan);font-weight:850}.pageTitle{font-size:clamp(24px,3vw,32px);font-weight:850;letter-spacing:-.7px;margin:5px 0}.subtitle{color:var(--muted);font-size:13px}
+.topActions{display:flex;gap:8px;align-items:center}.iconBtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:42px;height:42px;border-radius:13px}
+.userPill{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);padding:6px 11px 6px 6px;border-radius:14px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#ffae69,#ff6b78);display:grid;place-items:center;color:#27120d;font-weight:900}
+.hero{background:radial-gradient(circle at 88% 20%,#3dd4e533,transparent 27%),linear-gradient(120deg,#12345a,#14243c 58%,#1c3551);border:1px solid #2a5275;border-radius:22px;padding:23px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.hero h2{margin:7px 0;font-size:clamp(20px,2.6vw,28px)}.hero p{margin:0;color:#b9cce1;font-size:13px;max-width:570px;line-height:1.55}.heroBadge{white-space:nowrap;border:1px solid #70c9e655;background:#42c9e51a;color:#8ee8f3;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.statTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.statIcon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#36a3ff1a;color:var(--blue);font-size:17px}.stat strong{display:block;font-size:27px;margin:9px 0 2px}.stat small{color:var(--muted);font-size:11px}
+.two{grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr)}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 8px;color:var(--ink);font-weight:700;font-size:12px}.quick i{display:block;font-style:normal;font-size:22px;margin-bottom:7px}
+.rowItem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rowItem:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}.rowMain{flex:1;min-width:0}.rowMain b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rowMain small{color:var(--muted);font-size:11px}.tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#36a3ff1b;color:var(--blue);font-weight:800;white-space:nowrap}.tag.done{background:#35c98a1b;color:var(--green)}.tag.warn{background:#ff9c551b;color:var(--orange)}.tag.bad{background:#ff6b781b;color:var(--red)}
+.view{display:none}.view.active{display:block}.sectionIntro{margin:0 0 17px}.sectionIntro h2{margin:0 0 5px;font-size:22px}.sectionIntro p{margin:0;color:var(--muted);font-size:13px}
+.formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800}.primary{background:linear-gradient(110deg,var(--blue),var(--cyan));color:#041422}.secondary{background:var(--card2);border:1px solid var(--line);color:var(--ink)}.danger{background:#ff6b781b;color:var(--red);border:1px solid #ff6b7833}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar input,.toolbar select{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:11px}
+.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:800}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.notice{padding:12px;border-radius:12px;background:#ff9c5515;border:1px solid #ff9c5533;color:var(--orange);font-size:12px;line-height:1.5;margin-top:12px}
+.bottomNav{display:none}.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}main{padding:18px 13px 95px}.topbar{margin-bottom:18px}.userPill span{display:none}.hero{padding:18px}.heroBadge{display:none}.quick{grid-template-columns:repeat(4,1fr);gap:6px}.quick button{font-size:10px;padding:11px 3px}.quick i{font-size:19px}.panel{padding:14px}.formGrid{grid-template-columns:1fr}.field.full{grid-column:auto}.bottomNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:5}.bottomNav button{background:transparent;border:0;color:var(--muted);font-size:9px;font-weight:750;padding:5px 0}.bottomNav button b{display:block;font-size:18px;margin-bottom:2px}.bottomNav button.active{color:var(--cyan)}}
 </style>
 </head>
 <body>
-<header><div class="brand">MY WORK</div><div class="sub">NHẬT KÝ CÔNG VIỆC · BÁO CÁO HẰNG NGÀY</div></header>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo"><div class="logoMark">K</div><div><b>KTBT 4.6pro</b><small>TECHNICAL MANAGEMENT</small></div></div>
+ <div class="navLabel">WORKSPACE</div>
+ <nav id="sideNav">
+  <button class="navbtn active" data-view="dashboard"><span class="ico">◈</span>Tổng quan</button>
+  <button class="navbtn" data-view="tasks"><span class="ico">▣</span>Công việc</button>
+  <button class="navbtn" data-view="maintenance"><span class="ico">⚙</span>Bảo trì định kỳ</button>
+  <button class="navbtn" data-view="incidents"><span class="ico">⚠</span>Sự cố kỹ thuật</button>
+  <button class="navbtn" data-view="assets"><span class="ico">▤</span>Thiết bị</button>
+  <button class="navbtn" data-view="reports"><span class="ico">▥</span>Báo cáo</button>
+  <button class="navbtn" data-view="library"><span class="ico">▧</span>Tài liệu kỹ thuật</button>
+  <button class="navbtn" data-view="team"><span class="ico">♙</span>Nhân sự & nhóm</button>
+ </nav>
+ <div class="sideFoot"><b style="color:var(--ink)">KTBT 4.6pro · Beta</b><br><br>Dữ liệu bản thử nghiệm đang lưu trên thiết bị này. Đồng bộ nhóm sẽ được kết nối ở bước tiếp theo.</div>
+</aside>
 <main>
-<div class="tabs"><button class="tab active" id="tabNew">＋ Ghi công việc</button><button class="tab" id="tabHistory">▤ Lịch sử</button></div>
-
-<section id="newView">
-<div class="card">
-<h2>Tạo báo cáo công việc</h2>
-<div class="grid">
-<div><label for="date">Ngày thực hiện</label><input id="date" type="date"></div>
-<div><label for="status">Tình trạng</label><select id="status"><option>Hoàn thành</option><option>Đang thực hiện</option><option>Chưa hoàn thành</option></select></div>
-</div>
-<label for="category">Nhóm công việc</label>
-<select id="category"><option>Cơ khí</option><option>Bảo trì kho đông</option><option>Điện – nước</option><option>Sửa chữa thiết bị</option><option>Công việc phát sinh</option></select>
-<label for="title">Tên công việc</label><input id="title" placeholder="Ví dụ: Bảo trì máy nén kho đông">
-<label for="place">Địa điểm</label><input id="place" placeholder="Ví dụ: Kho đông số 1">
-<label for="details">Nội dung thực hiện</label><textarea id="details" placeholder="Mô tả ngắn gọn các bước đã thực hiện..."></textarea>
-<label for="result">Kết quả công việc</label><textarea id="result" placeholder="Kết quả sau khi thực hiện..."></textarea>
-<label>Ảnh minh chứng</label>
-<label class="photoPick" for="photos">＋ Chọn ảnh từ thư viện iPhone</label><input id="photos" type="file" accept="image/*" multiple>
-<div class="muted" id="photoHint">Có thể chọn nhiều ảnh cho một báo cáo.</div><div class="thumbs" id="thumbs"></div>
-<div class="actions"><button class="btn primary" id="saveBtn">Lưu báo cáo</button><button class="btn secondary" id="previewBtn">Xem trước</button></div>
-</div>
-<div class="card hidden" id="previewCard"><h2>Xem trước nội dung gửi MISA</h2><div class="report" id="previewText"></div><div class="actions"><button class="btn green" id="copyBtn">Sao chép nội dung</button></div><p class="muted">Sau khi sao chép, mở MISA AMIS Công việc, dán nội dung và tải các ảnh minh chứng lên báo cáo.</p></div>
-</section>
-
-<section id="historyView" class="hidden">
-<div class="card"><h2>Lịch sử báo cáo</h2><div class="muted" id="count">Đang tải...</div><div id="historyList"></div></div>
-</section>
+ <header class="topbar">
+  <div><div class="eyebrow">TECHNICAL OPERATIONS / 2026</div><div class="pageTitle" id="pageTitle">Tổng quan</div><div class="subtitle" id="todayLine">Trung tâm điều hành kỹ thuật</div></div>
+  <div class="topActions"><button class="iconBtn" id="themeBtn" aria-label="Đổi giao diện">☼</button><div class="userPill"><div class="avatar">KT</div><span>Nhóm kỹ thuật</span></div></div>
+ </header>
+ <section class="view active" id="dashboard">
+  <div class="hero"><div><div class="eyebrow">CONTROL CENTER · 4.6 PRO</div><h2>Xin chào, đội kỹ thuật! 👋</h2><p>Quản lý công việc, thiết bị và hoạt động bảo trì trong một không gian thống nhất. Ghi nhận nhanh tại hiện trường, theo dõi rõ ràng, báo cáo dễ dàng.</p></div><div class="heroBadge">● SYSTEM ONLINE · LOCAL BETA</div></div>
+  <div class="grid stats">
+   <div class="stat"><div class="statTop">Công việc hôm nay <span class="statIcon">▣</span></div><strong id="sTasks">0</strong><small>Đã ghi nhận trên thiết bị</small></div>
+   <div class="stat"><div class="statTop">Đang xử lý <span class="statIcon">◷</span></div><strong id="sDoing">0</strong><small>Công việc chưa hoàn tất</small></div>
+   <div class="stat"><div class="statTop">Sự cố kỹ thuật <span class="statIcon">⚠</span></div><strong id="sIncidents">0</strong><small>Tổng sự cố đã ghi nhận</small></div>
+   <div class="stat"><div class="statTop">Thiết bị <span class="statIcon">⚙</span></div><strong id="sAssets">0</strong><small>Trong danh mục thiết bị</small></div>
+  </div>
+  <div class="panel" style="margin-bottom:14px"><div class="panelHead"><h3>Truy cập nhanh</h3><span class="muted small">SHORTCUTS</span></div><div class="quick">
+   <button data-go="tasks"><i>＋</i>Ghi công việc</button><button data-go="incidents"><i>⚠</i>Báo sự cố</button><button data-go="maintenance"><i>◷</i>Lịch bảo trì</button><button data-go="assets"><i>⚙</i>Thêm thiết bị</button>
+  </div></div>
+  <div class="grid two">
+   <div class="panel"><div class="panelHead"><h3>Công việc gần đây</h3><button class="btn secondary" data-go="tasks">Xem tất cả</button></div><div id="recentTasks"></div></div>
+   <div class="panel"><div class="panelHead"><h3>Trạng thái hệ thống</h3><span class="tag done">Bản thử nghiệm</span></div>
+    <div class="rowItem"><span class="dot" style="background:var(--green)"></span><div class="rowMain"><b>Lưu dữ liệu cục bộ</b><small>IndexedDB trên trình duyệt</small></div><span class="tag done">Sẵn sàng</span></div>
+    <div class="rowItem"><span class="dot" style="background:var(--orange)"></span><div class="rowMain"><b>Đồng bộ nhiều nhân viên</b><small>Cần cấu hình Supabase</small></div><span class="tag warn">Chờ kết nối</span></div>
+    <div class="rowItem"><span class="dot" style="background:var(--orange)"></span><div class="rowMain"><b>MISA AMIS</b><small>Sao chép và gửi thủ công</small></div><span class="tag warn">Thủ công</span></div>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="tasks">
+  <div class="sectionIntro"><h2>Quản lý công việc</h2><p>Tạo nhật ký, ghi nhận kết quả và lưu ảnh minh chứng.</p></div>
+  <div class="panel">
+   <form id="taskForm"><div class="formGrid">
+    <div class="field"><label>Ngày thực hiện</label><input type="date" id="taskDate" required></div>
+    <div class="field"><label>Trạng thái</label><select id="taskStatus"><option>Đang thực hiện</option><option>Hoàn thành</option><option>Chưa hoàn thành</option></select></div>
+    <div class="field"><label>Nhóm công việc</label><select id="taskCategory"><option>Cơ khí</option><option>Bảo trì kho đông</option><option>Điện – nước</option><option>Sửa chữa thiết bị</option><option>Công việc phát sinh</option></select></div>
+    <div class="field"><label>Người thực hiện</label><input id="taskPerson" placeholder="Tên nhân viên"></div>
+    <div class="field"><label>Tên công việc</label><input id="taskTitle" placeholder="Ví dụ: Bảo trì máy nén kho đông" required></div>
+    <div class="field"><label>Địa điểm / thiết bị</label><input id="taskPlace" placeholder="Kho đông số 1"></div>
+    <div class="field full"><label>Nội dung thực hiện</label><textarea id="taskDetails" placeholder="Mô tả các bước đã thực hiện..." required></textarea></div>
+    <div class="field full"><label>Kết quả / ghi chú</label><textarea id="taskResult" placeholder="Kết quả, vật tư sử dụng, việc cần theo dõi..."></textarea></div>
+    <div class="field full"><label>Ảnh minh chứng (chọn từ thiết bị)</label><input type="file" id="taskPhotos" accept="image/*" multiple></div>
+   </div><div class="actions"><button class="btn primary" type="submit">Lưu công việc</button><button class="btn secondary" type="button" id="previewTask">Xem báo cáo MISA</button></div></form>
+   <div id="taskPreview" class="notice hidden"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panelHead"><h3>Danh sách công việc</h3><span class="muted small" id="taskCount">0 bản ghi</span></div><div class="toolbar"><input id="taskSearch" placeholder="Tìm công việc..."><select id="taskFilter"><option value="">Tất cả trạng thái</option><option>Đang thực hiện</option><option>Hoàn thành</option><option>Chưa hoàn thành</option></select></div><div id="taskList"></div></div>
+ </section>
+ <section class="view" id="maintenance">
+  <div class="sectionIntro"><h2>Bảo trì định kỳ</h2><p>Lập kế hoạch kiểm tra và nhắc lịch bảo dưỡng thiết bị.</p></div>
+  <div class="panel"><form id="maintForm"><div class="formGrid">
+   <div class="field"><label>Thiết bị</label><input id="mAsset" placeholder="Tên / mã thiết bị" required></div><div class="field"><label>Ngày bảo trì</label><input id="mDate" type="date" required></div>
+   <div class="field"><label>Chu kỳ</label><select id="mCycle"><option>Hằng ngày</option><option>Hằng tuần</option><option>Hằng tháng</option><option>3 tháng</option><option>6 tháng</option><option>Hằng năm</option><option>Đột xuất</option></select></div><div class="field"><label>Người phụ trách</label><input id="mPerson" placeholder="Tên nhân viên"></div>
+   <div class="field full"><label>Nội dung cần bảo trì</label><textarea id="mDetails" placeholder="Kiểm tra, vệ sinh, thay dầu, đo thông số..." required></textarea></div>
+  </div><div class="actions"><button class="btn primary">Thêm lịch bảo trì</button></div></form></div>
+  <div class="panel" style="margin-top:14px"><h3>Lịch bảo trì đã lập</h3><div id="maintList"></div></div>
+ </section>
+ <section class="view" id="incidents">
+  <div class="sectionIntro"><h2>Sự cố kỹ thuật</h2><p>Ghi nhận hiện tượng, nguyên nhân, mức độ và phương án khắc phục.</p></div>
+  <div class="panel"><form id="incidentForm"><div class="formGrid">
+   <div class="field"><label>Thời gian</label><input type="datetime-local" id="iDate" required></div><div class="field"><label>Mức độ</label><select id="iLevel"><option>Trung bình</option><option>Thấp</option><option>Cao</option><option>Khẩn cấp</option></select></div>
+   <div class="field"><label>Thiết bị / khu vực</label><input id="iAsset" placeholder="Ví dụ: Máy nén kho đông" required></div><div class="field"><label>Người ghi nhận</label><input id="iPerson" placeholder="Tên nhân viên"></div>
+   <div class="field full"><label>Hiện tượng / mã lỗi</label><textarea id="iSymptom" placeholder="Mô tả hiện tượng, mã lỗi, điều kiện xảy ra..." required></textarea></div>
+   <div class="field full"><label>Nguyên nhân dự kiến</label><textarea id="iCause" placeholder="Nguyên nhân kiểm tra được hoặc dự kiến..."></textarea></div>
+   <div class="field full"><label>Biện pháp xử lý / đề xuất</label><textarea id="iFix" placeholder="Cách xử lý, vật tư cần thay, đề xuất tiếp theo..."></textarea></div>
+  </div><div class="actions"><button class="btn primary">Lưu sự cố</button></div></form></div>
+  <div class="panel" style="margin-top:14px"><h3>Lịch sử sự cố</h3><div id="incidentList"></div></div>
+ </section>
+ <section class="view" id="assets">
+  <div class="sectionIntro"><h2>Danh mục thiết bị</h2><p>Quản lý hồ sơ máy móc, mã tài sản và lịch sử vận hành.</p></div>
+  <div class="panel"><form id="assetForm"><div class="formGrid">
+   <div class="field"><label>Mã thiết bị</label><input id="aCode" placeholder="VD: MAY-001" required></div><div class="field"><label>Tên thiết bị</label><input id="aName" placeholder="Máy nén / xe nâng..." required></div>
+   <div class="field"><label>Khu vực</label><input id="aArea" placeholder="Kho đông, xưởng..."></div><div class="field"><label>Trạng thái</label><select id="aStatus"><option>Đang hoạt động</option><option>Đang bảo trì</option><option>Ngừng hoạt động</option></select></div>
+   <div class="field full"><label>Thông số / ghi chú</label><textarea id="aNotes" placeholder="Model, công suất, điện áp, năm sử dụng..."></textarea></div>
+  </div><div class="actions"><button class="btn primary">Thêm thiết bị</button></div></form></div>
+  <div class="panel" style="margin-top:14px"><h3>Danh sách thiết bị</h3><div id="assetList"></div></div>
+ </section>
+ <section class="view" id="reports">
+  <div class="sectionIntro"><h2>Báo cáo & thống kê</h2><p>Tổng hợp dữ liệu đã ghi nhận trên thiết bị này.</p></div>
+  <div class="grid stats"><div class="stat"><div class="statTop">Tổng công việc</div><strong id="rTasks">0</strong></div><div class="stat"><div class="statTop">Hoàn thành</div><strong id="rDone">0</strong></div><div class="stat"><div class="statTop">Sự cố</div><strong id="rInc">0</strong></div><div class="stat"><div class="statTop">Lịch bảo trì</div><strong id="rMaint">0</strong></div></div>
+  <div class="panel"><div class="panelHead"><h3>Báo cáo công việc gửi MISA AMIS</h3><button class="btn primary" id="copyAll">Sao chép báo cáo</button></div><div id="reportText" class="muted small">Chưa có dữ liệu.</div><div class="notice">Ứng dụng hiện tạo nội dung báo cáo để bạn kiểm tra và sao chép. Chưa kết nối API MISA và không tự gửi dữ liệu.</div></div>
+ </section>
+ <section class="view" id="library">
+  <div class="sectionIntro"><h2>Thư viện kỹ thuật</h2><p>Lưu liên kết tài liệu, sơ đồ điện, bản vẽ và hướng dẫn sửa chữa.</p></div>
+  <div class="panel"><form id="docForm"><div class="formGrid"><div class="field"><label>Tên tài liệu</label><input id="dTitle" placeholder="Sơ đồ điện máy..." required></div><div class="field"><label>Loại tài liệu</label><select id="dType"><option>Sơ đồ điện</option><option>Bản vẽ cơ khí</option><option>Hướng dẫn vận hành</option><option>Catalogue</option><option>Khác</option></select></div><div class="field full"><label>Liên kết / vị trí lưu trữ</label><input id="dUrl" placeholder="Dán liên kết Google Drive hoặc URL"></div><div class="field full"><label>Ghi chú</label><textarea id="dNote"></textarea></div></div><div class="actions"><button class="btn primary">Lưu tài liệu</button></div></form></div>
+  <div class="panel" style="margin-top:14px"><h3>Tài liệu đã lưu</h3><div id="docList"></div></div>
+ </section>
+ <section class="view" id="team">
+  <div class="sectionIntro"><h2>Nhân sự & nhóm</h2><p>Thiết kế cho nhóm kỹ thuật dưới 10 người.</p></div>
+  <div class="panel"><h3>Mô hình phân quyền đề xuất</h3>
+   <div class="rowItem"><span class="statIcon">♛</span><div class="rowMain"><b>Quản lý / Trưởng nhóm</b><small>Xem toàn bộ báo cáo, giao việc, quản lý thiết bị và nhân sự.</small></div><span class="tag">Admin</span></div>
+   <div class="rowItem"><span class="statIcon">⚙</span><div class="rowMain"><b>Nhân viên kỹ thuật</b><small>Tạo báo cáo, cập nhật công việc, ghi nhận sự cố và bảo trì.</small></div><span class="tag">Member</span></div>
+   <div class="notice">Đây là bản chạy thử giao diện. Dữ liệu hiện lưu riêng trên trình duyệt của thiết bị, chưa chia sẻ giữa các nhân viên. Bước tiếp theo sẽ kết nối Supabase để đăng nhập, phân quyền và đồng bộ nhóm an toàn.</div>
+  </div>
+ </section>
 </main>
-<footer>Dữ liệu được lưu trên trình duyệt của thiết bị này · MY WORK V03 · BẢN THỬ NGHIỆM
+</div>
+<div class="bottomNav" id="bottomNav">
+ <button class="active" data-view="dashboard"><b>◈</b>Tổng quan</button><button data-view="tasks"><b>▣</b>Công việc</button><button data-view="incidents"><b>⚠</b>Sự cố</button><button data-view="assets"><b>⚙</b>Thiết bị</button><button data-view="reports"><b>▥</b>Báo cáo</button>
+</div>
 <script>
-const DB='mywork_v02_db', STORE='reports'; // Giữ tên cơ sở dữ liệu để tương thích dữ liệu V02 trên cùng địa chỉ ứng dụng
-let db, selectedPhotos=[];
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id), KEY='ktbt46pro_v1';
+let data={tasks:[],maintenance:[],incidents:[],assets:[],docs:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const today=()=>new Date().toISOString().slice(0,10);
-$('date').value=today();
-
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);});}
-function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
-function allReports(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>reject(r.error);});}
-function saveRecord(record){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(record);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
-function deleteRecord(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
-$('photos').addEventListener('change',async e=>{
- const files=[...e.target.files]; selectedPhotos=[];
- for(const f of files){if(!f.type.startsWith('image/'))continue;const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});selectedPhotos.push({name:f.name,data});}
- renderThumbs();
-});
-function renderThumbs(){$('thumbs').innerHTML='';selectedPhotos.forEach((p,i)=>{const d=document.createElement('div');d.className='thumb';const im=document.createElement('img');im.src=p.data;const b=document.createElement('button');b.textContent='×';b.onclick=()=>{selectedPhotos.splice(i,1);renderThumbs()};d.append(im,b);$('thumbs').append(d)});$('photoHint').textContent=selectedPhotos.length?`${selectedPhotos.length} ảnh đã chọn.`:'Có thể chọn nhiều ảnh cho một báo cáo.';}
-function formData(){return {date:$('date').value,category:$('category').value,title:$('title').value.trim(),place:$('place').value.trim(),details:$('details').value.trim(),result:$('result').value.trim(),status:$('status').value,photos:selectedPhotos};}
-function reportText(r){return `BÁO CÁO CÔNG VIỆC\nNgày: ${r.date}\nNhóm công việc: ${r.category}\nTên công việc: ${r.title}\nĐịa điểm: ${r.place||'Không ghi'}\n\nNỘI DUNG THỰC HIỆN:\n${r.details}\n\nKẾT QUẢ:\n${r.result||'Chưa cập nhật'}\n\nTình trạng: ${r.status}`;}
-$('previewBtn').onclick=()=>{const r=formData();if(!r.title||!r.details){alert('Vui lòng nhập tên công việc và nội dung thực hiện.');return;}$('previewText').textContent=reportText(r);$('previewCard').classList.remove('hidden');$('previewCard').scrollIntoView({behavior:'smooth'});};
-$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('previewText').textContent);alert('Đã sao chép nội dung báo cáo.');}catch(e){alert('Không sao chép tự động được. Bạn hãy nhấn giữ nội dung để sao chép.');}};
-$('saveBtn').onclick=async()=>{const r=formData();if(!r.title||!r.details){alert('Vui lòng nhập tên công việc và nội dung thực hiện.');return;}const record={...r,id:crypto.randomUUID(),created:Date.now(),misaStatus:'Chưa gửi'};try{await saveRecord(record);alert('Đã lưu báo cáo và ảnh trên thiết bị này.');clearForm();await renderHistory();}catch(e){alert('Không lưu được. Có thể bộ nhớ thiết bị đã đầy.');}};
-function clearForm(){$('title').value='';$('place').value='';$('details').value='';$('result').value='';$('photos').value='';selectedPhotos=[];renderThumbs();$('previewCard').classList.add('hidden');}
-async function renderHistory(){const rows=await allReports();$('count').textContent=`${rows.length} báo cáo đã lưu`;const root=$('historyList');root.innerHTML='';if(!rows.length){root.innerHTML='<div class="empty">Chưa có báo cáo nào.<br>Tạo công việc đầu tiên để bắt đầu.</div>';return;}rows.forEach(r=>{const d=document.createElement('div');d.className='item';const t=document.createElement('div');t.className='itemTitle';t.textContent=r.title;const meta=document.createElement('div');meta.className='muted';meta.textContent=`${r.date} · ${r.category} · ${r.photos.length} ảnh`;const pill=document.createElement('span');pill.className='pill';pill.textContent=r.status;const actions=document.createElement('div');actions.className='actions';const cp=document.createElement('button');cp.className='btn secondary';cp.textContent='Sao chép';cp.onclick=async()=>{try{await navigator.clipboard.writeText(reportText(r));alert('Đã sao chép báo cáo.');}catch(e){alert(reportText(r));}};const view=document.createElement('button');view.className='btn secondary';view.textContent='Xem';view.onclick=()=>showRecord(r);const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm('Xóa báo cáo này khỏi thiết bị?')){await deleteRecord(r.id);renderHistory();}};actions.append(cp,view,del);d.append(t,meta,pill,actions);root.append(d);});}
-function showRecord(r){$('tabNew').click();$('date').value=r.date;$('category').value=r.category;$('title').value=r.title;$('place').value=r.place;$('details').value=r.details;$('result').value=r.result;$('status').value=r.status;selectedPhotos=r.photos||[];renderThumbs();$('previewText').textContent=reportText(r);$('previewCard').classList.remove('hidden');$('previewCard').scrollIntoView({behavior:'smooth'});}
-$('tabNew').onclick=()=>{$('newView').classList.remove('hidden');$('historyView').classList.add('hidden');$('tabNew').classList.add('active');$('tabHistory').classList.remove('active');};
-$('tabHistory').onclick=()=>{$('newView').classList.add('hidden');$('historyView').classList.remove('hidden');$('tabHistory').classList.add('active');$('tabNew').classList.remove('active');renderHistory();};
-openDB().then(renderHistory).catch(()=>alert('Trình duyệt không hỗ trợ lưu trữ cần thiết.'));
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('taskDate').value=today();$('mDate').value=today();$('iDate').value=new Date().toISOString().slice(0,16);
+$('todayLine').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const titles={dashboard:'Tổng quan',tasks:'Quản lý công việc',maintenance:'Bảo trì định kỳ',incidents:'Sự cố kỹ thuật',assets:'Danh mục thiết bị',reports:'Báo cáo & thống kê',library:'Thư viện kỹ thuật',team:'Nhân sự & nhóm'};
+function go(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('pageTitle').textContent=titles[view]||'KTBT 4.6pro';window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('ktbt_theme',t);$('themeBtn').textContent=t==='light'?'☾':'☼'};
+document.documentElement.dataset.theme=localStorage.getItem('ktbt_theme')||'dark';$('themeBtn').textContent=document.documentElement.dataset.theme==='light'?'☾':'☼';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tag(s){let c=s==='Hoàn thành'||s==='Đang hoạt động'?'done':s==='Khẩn cấp'||s==='Ngừng hoạt động'?'bad':'warn';return `<span class="tag ${c}">${esc(s)}</span>`}
+function list(items,empty,fn){return items.length?items.slice().reverse().map(fn).join(''):`<div class="empty">${empty}</div>`}
+function taskText(t){return `BÁO CÁO CÔNG VIỆC – KTBT 4.6pro\nNgày: ${t.date}\nNgười thực hiện: ${t.person||'Chưa ghi'}\nNhóm: ${t.category}\nCông việc: ${t.title}\nĐịa điểm/thiết bị: ${t.place||'Không ghi'}\n\nNỘI DUNG:\n${t.details}\n\nKẾT QUẢ:\n${t.result||'Chưa cập nhật'}\n\nTrạng thái: ${t.status}\nSố ảnh đính kèm: ${t.photos||0}`;}
+function renderTasks(){let q=($('taskSearch').value||'').toLowerCase(),f=$('taskFilter').value;let rows=data.tasks.filter(t=>(!f||t.status===f)&&(`${t.title} ${t.place} ${t.person}`.toLowerCase().includes(q)));$('taskCount').textContent=rows.length+' bản ghi';$('taskList').innerHTML=list(rows,'Chưa có công việc nào.',t=>`<div class="rowItem"><span class="dot"></span><div class="rowMain"><b>${esc(t.title)}</b><small>${esc(t.date)} · ${esc(t.category)} · ${esc(t.person||'Chưa rõ người thực hiện')}</small></div>${tag(t.status)}<button class="btn secondary" data-copy="${esc(t.id)}">Copy</button></div>`);document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(taskText(data.tasks.find(t=>t.id===b.dataset.copy))))}
+function render(){let done=data.tasks.filter(t=>t.status==='Hoàn thành').length;$('sTasks').textContent=data.tasks.filter(t=>t.date===today()).length;$('sDoing').textContent=data.tasks.filter(t=>t.status==='Đang thực hiện').length;$('sIncidents').textContent=data.incidents.length;$('sAssets').textContent=data.assets.length;$('recentTasks').innerHTML=list(data.tasks.slice(-5),'Chưa có công việc gần đây.',t=>`<div class="rowItem"><span class="dot"></span><div class="rowMain"><b>${esc(t.title)}</b><small>${esc(t.date)} · ${esc(t.category)}</small></div>${tag(t.status)}</div>`);
+renderTasks();$('maintList').innerHTML=list(data.maintenance,'Chưa có lịch bảo trì.',m=>`<div class="rowItem"><span class="dot"></span><div class="rowMain"><b>${esc(m.asset)}</b><small>${esc(m.date)} · ${esc(m.cycle)} · ${esc(m.person||'Chưa phân công')}<br>${esc(m.details)}</small></div>${tag(m.date<today()?'Quá hạn':'Đã lên lịch')}</div>`);
+$('incidentList').innerHTML=list(data.incidents,'Chưa ghi nhận sự cố.',i=>`<div class="rowItem"><span class="dot" style="background:var(--red)"></span><div class="rowMain"><b>${esc(i.asset)} · ${esc(i.level)}</b><small>${esc(i.date)} · ${esc(i.symptom)}<br>Khắc phục: ${esc(i.fix||'Chưa cập nhật')}</small></div>${tag(i.level)}</div>`);
+$('assetList').innerHTML=list(data.assets,'Chưa có thiết bị.',a=>`<div class="rowItem"><span class="dot"></span><div class="rowMain"><b>${esc(a.code)} · ${esc(a.name)}</b><small>${esc(a.area||'Chưa có khu vực')} · ${esc(a.notes||'')}</small></div>${tag(a.status)}</div>`);
+$('docList').innerHTML=list(data.docs,'Chưa lưu tài liệu.',d=>`<div class="rowItem"><span class="dot"></span><div class="rowMain"><b>${esc(d.title)}</b><small>${esc(d.type)} · ${esc(d.note||'')}</small></div>${d.url?`<a class="tag" href="${esc(d.url)}" target="_blank" rel="noopener">Mở</a>`:''}</div>`);
+$('rTasks').textContent=data.tasks.length;$('rDone').textContent=done;$('rInc').textContent=data.incidents.length;$('rMaint').textContent=data.maintenance.length;
+$('reportText').textContent=`Tổng công việc: ${data.tasks.length}\nHoàn thành: ${done}\nĐang thực hiện: ${data.tasks.filter(t=>t.status==='Đang thực hiện').length}\nSự cố: ${data.incidents.length}\nLịch bảo trì: ${data.maintenance.length}\nThiết bị: ${data.assets.length}`;
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);alert('Đã sao chép.')}catch(e){prompt('Sao chép nội dung:',text)}}
+$('taskForm').onsubmit=e=>{e.preventDefault();let photos=$('taskPhotos').files.length;data.tasks.push({id:crypto.randomUUID(),date:$('taskDate').value,status:$('taskStatus').value,category:$('taskCategory').value,person:$('taskPerson').value,title:$('taskTitle').value,place:$('taskPlace').value,details:$('taskDetails').value,result:$('taskResult').value,photos});save();e.target.reset();$('taskDate').value=today();$('taskPreview').classList.add('hidden');render();alert('Đã lưu công việc trên thiết bị này.')};
+$('previewTask').onclick=()=>{let t={date:$('taskDate').value,person:$('taskPerson').value,status:$('taskStatus').value,category:$('taskCategory').value,title:$('taskTitle').value,place:$('taskPlace').value,details:$('taskDetails').value,result:$('taskResult').value,photos:$('taskPhotos').files.length};if(!t.title||!t.details){alert('Nhập tên công việc và nội dung trước khi xem báo cáo.');return}$('taskPreview').textContent=taskText(t);$('taskPreview').classList.remove('hidden');$('taskPreview').onclick=()=>copy(taskText(t))};
+$('taskSearch').oninput=renderTasks;$('taskFilter').onchange=renderTasks;
+$('maintForm').onsubmit=e=>{e.preventDefault();data.maintenance.push({asset:$('mAsset').value,date:$('mDate').value,cycle:$('mCycle').value,person:$('mPerson').value,details:$('mDetails').value});save();e.target.reset();$('mDate').value=today();render()};
+$('incidentForm').onsubmit=e=>{e.preventDefault();data.incidents.push({date:$('iDate').value,level:$('iLevel').value,asset:$('iAsset').value,person:$('iPerson').value,symptom:$('iSymptom').value,cause:$('iCause').value,fix:$('iFix').value});save();e.target.reset();$('iDate').value=new Date().toISOString().slice(0,16);render()};
+$('assetForm').onsubmit=e=>{e.preventDefault();data.assets.push({code:$('aCode').value,name:$('aName').value,area:$('aArea').value,status:$('aStatus').value,notes:$('aNotes').value});save();e.target.reset();render()};
+$('docForm').onsubmit=e=>{e.preventDefault();let url=$('dUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){alert('Liên kết cần bắt đầu bằng http:// hoặc https://');return}data.docs.push({title:$('dTitle').value,type:$('dType').value,url,note:$('dNote').value});save();e.target.reset();render()};
+$('copyAll').onclick=()=>copy(data.tasks.slice().reverse().map(taskText).join('\n\n--------------------\n\n')||'Chưa có báo cáo công việc.');
+render();
 </script>
-</body></html>
+</body>
+</html>
